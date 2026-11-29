@@ -1,0 +1,133 @@
+# ==============================================================================
+# Environment & Secrets (Never commit secrets / credentials)
+# ==============================================================================
+.env
+.env.*
+!.env.example
+*.env
+*.pem
+*.key
+*.cert
+credentials.json
+secrets/
+
+# ==============================================================================
+# Python & Virtual Environments
+# ==============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Testing & Type Checking
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.ruff_cache/
+
+# ==============================================================================
+# Apache Airflow
+# ==============================================================================
+airflow.cfg
+airflow.db
+airflow-webserver.pid
+airflow-worker.pid
+airflow-scheduler.pid
+airflow/logs/
+logs/
+*.log
+webserver_config.py
+
+# Exception: allow evidence logs if placed in evidence/
+!evidence/*.log
+
+# ==============================================================================
+# Java / HBase / Hadoop / Maven / Gradle
+# ==============================================================================
+*.class
+target/
+.gradle/
+hs_err_pid*
+replay_pid*
+
+# ==============================================================================
+# Databases, Staging & Temporary Data
+# ==============================================================================
+*.sqlite
+*.sqlite3
+*.db
+staging/
+tmp/
+temp/
+*.tmp
+
+# ==============================================================================
+# Node.js / API dependencies
+# ==============================================================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ==============================================================================
+# IDEs and Code Editors
+# ==============================================================================
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# ==============================================================================
+# Operating System Files
+# ==============================================================================
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Linux
+*~
