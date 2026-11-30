@@ -1,0 +1,5 @@
+payments: 915 lines
+orders: 1000 lines
+products: 60 lines
+order_items: 2538 lines
+customers: 300 lines
