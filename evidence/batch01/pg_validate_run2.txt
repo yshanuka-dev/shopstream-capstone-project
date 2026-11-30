@@ -1,0 +1,28 @@
+ table_name  | row_count 
+-------------+-----------
+ customers   |       300
+ order_items |      2538
+ orders      |      1000
+ payments    |       915
+ products    |        60
+(5 rows)
+
+         check_name          | violations 
+-----------------------------+------------
+ customer_pk_duplicates      |          0
+ items_without_order         |          0
+ items_without_product       |          0
+ multiple_payments_per_order |          0
+ order_item_pk_duplicates    |          0
+ order_pk_duplicates         |          0
+ orders_without_customer     |          0
+ payment_pk_duplicates       |          0
+ payments_without_order      |          0
+ product_pk_duplicates       |          0
+(10 rows)
+
+ completed_paid_orders | expected_fact_sales_rows | expected_fact_net_revenue 
+-----------------------+--------------------------+---------------------------
+                   853 |                     2173 |                1377037.23
+(1 row)
+
