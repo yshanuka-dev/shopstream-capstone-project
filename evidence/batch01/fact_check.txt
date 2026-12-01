@@ -1,0 +1,2 @@
+fact_rows	orders	net_revenue
+2173	853	1377037.23

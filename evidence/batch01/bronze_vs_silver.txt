@@ -1,0 +1,6 @@
+b.tbl	bronze_cnt	silver_cnt
+order_items	2538	2538
+customers	300	300
+payments	915	915
+products	60	60
+orders	1000	1000

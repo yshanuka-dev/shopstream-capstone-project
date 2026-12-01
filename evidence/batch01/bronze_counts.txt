@@ -1,0 +1,11 @@
+_u1._c0	_u1._c1
+bronze_order_items	2538
+bronze_customers	300
+src_order_items	2538
+bronze_payments	915
+src_customers	300
+bronze_products	60
+bronze_orders	1000
+src_payments	915
+src_products	60
+src_orders	1000
