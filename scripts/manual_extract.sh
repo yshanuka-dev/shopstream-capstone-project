@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-OUT=${1:-/tmp/shopstream_extract}
+OUT=${1:-/c/Users/yshan/OneDrive/Desktop/Capstones/shopstream-capstone/shopstream-capstone-project/data/shopstream_extract}
 rm -rf "$OUT"; mkdir -p "$OUT"
 declare -A COLS=(
  [customers]="customer_id,customer_name,email,city,created_date"
