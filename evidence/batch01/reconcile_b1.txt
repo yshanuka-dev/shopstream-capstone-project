@@ -1,3 +1,61 @@
 [reconcile] Querying PostgreSQL...
 [reconcile] Checking HDFS landing line counts...
 [reconcile] Checking Hive src & bronze counts...
+[reconcile] Checking Hive silver counts...
+[reconcile] Checking Hive gold fact_sales & quality gates...
+[reconcile] Checking Hive mart net revenues...
+[reconcile] Checking HBase generation g20261203a counts...
+LAYER          CHECK                            EXPECTED       ACTUAL         STATUS
+------------------------------------------------------------------------------------
+postgres       customer_pk_duplicates           0              0              PASS
+postgres       product_pk_duplicates            0              0              PASS
+postgres       order_pk_duplicates              0              0              PASS
+postgres       order_item_pk_duplicates         0              0              PASS
+postgres       payment_pk_duplicates            0              0              PASS
+postgres       orders_without_customer          0              0              PASS
+postgres       items_without_order              0              0              PASS
+postgres       items_without_product            0              0              PASS
+postgres       payments_without_order           0              0              PASS
+postgres       customers_rows                   300            300            PASS
+postgres       products_rows                    60             60             PASS
+postgres       orders_rows                      1000           1000           PASS
+postgres       order_items_rows                 2538           2538           PASS
+postgres       payments_rows                    915            915            PASS
+hdfs_landing   customers                        300            300            PASS
+hdfs_landing   products                         60             60             PASS
+hdfs_landing   orders                           1000           1000           PASS
+hdfs_landing   order_items                      2538           2538           PASS
+hdfs_landing   payments                         915            915            PASS
+hive_src       customers                        300            300            PASS
+hive_bronze    customers                        300            300            PASS
+hive_src       products                         60             60             PASS
+hive_bronze    products                         60             60             PASS
+hive_src       orders                           1000           1000           PASS
+hive_bronze    orders                           1000           1000           PASS
+hive_src       order_items                      2538           2538           PASS
+hive_bronze    order_items                      2538           2538           PASS
+hive_src       payments                         915            915            PASS
+hive_bronze    payments                         915            915            PASS
+hive_silver    customers                        300            300            PASS
+hive_silver    products                         60             60             PASS
+hive_silver    orders                           1000           1000           PASS
+hive_silver    order_items                      2538           2538           PASS
+hive_silver    payments                         915            915            PASS
+hive_gold      fact_sales_rows                  2173           2173           PASS
+hive_gold      completed_paid_orders            853            853            PASS
+hive_gold      fact_net_revenue                 1377037.23     1377037.23     PASS
+hive_gold      dup_items                        0              0              PASS
+hive_gold      orphan_cust                      0              0              PASS
+hive_gold      orphan_prod                      0              0              PASS
+hive_gold      orphan_date                      0              0              PASS
+hive_gold      invalid_status                   0              0              PASS
+hive_gold      unpaid_rows                      0              0              PASS
+hive_gold      wrong_amount                     0              0              PASS
+hive_mart      monthly_category_sales_net_revenue 1377037.23     1377037.23     PASS
+hive_mart      customer_summary_net_revenue     1377037.23     1377037.23     PASS
+hive_mart      daily_sales_net_revenue          1377037.23     1377037.23     PASS
+hbase          daily_sales_g20261203a_rows      280            280            PASS
+hbase          customer_summary_g20261203a_rows 280            280            PASS
+hbase          monthly_category_sales_g20261203a_rows 50             50             PASS
+
+RECONCILIATION PASSED (50 checks).

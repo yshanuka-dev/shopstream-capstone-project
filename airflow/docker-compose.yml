@@ -1,0 +1,40 @@
+services:
+  airflow:
+    build: .
+    container_name: shopstream-airflow
+    restart: unless-stopped
+    user: "50000:0"
+    ports:
+      - "8080:8080"
+    environment:
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "False"
+      AIRFLOW__WEBSERVER__EXPOSE_CONFIG: "True"
+      AIRFLOW__API__AUTH_BACKENDS: "airflow.api.auth.backend.basic_auth"
+      _AIRFLOW_WWW_USER_USERNAME: ${AIRFLOW_USER:-admin}
+      _AIRFLOW_WWW_USER_PASSWORD: ${AIRFLOW_PASSWORD:-admin}
+      PG_HOST: shopstream-pg
+      PG_PORT: "5432"
+      PG_DATABASE: shopstream
+      PG_USER: ${PG_USER:-postgres}
+      PG_PASSWORD: ${PG_PASSWORD:-postgres}
+      HBASE_THRIFT_HOST: quickstart
+      HBASE_THRIFT_PORT: "9090"
+      QUICKSTART_CONTAINER: quickstart
+      API_BASE_URL: http://host.docker.internal:8000
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ../scripts:/opt/airflow/project/scripts
+      - ../hbase:/opt/airflow/project/hbase
+      - ../evidence:/opt/airflow/project/evidence
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: standalone
+    networks:
+      - shopstream-net
+
+networks:
+  shopstream-net:
+    external: true

@@ -24,16 +24,16 @@ fi
 
 # Ensure metadata table and generation-specific tables exist (idempotent across retries)
 hbase shell -n << EOF
-unless list.include?('shopstream_meta')
+unless list('shopstream_meta').include?('shopstream_meta')
   create 'shopstream_meta', {NAME => 'm', VERSIONS => 5, BLOOMFILTER => 'ROW', DATA_BLOCK_ENCODING => 'NONE', COMPRESSION => 'NONE'}
 end
-unless list.include?('daily_sales_${GEN}')
+unless list('daily_sales_${GEN}').include?('daily_sales_${GEN}')
   create 'daily_sales_${GEN}', {NAME => 'm', VERSIONS => 1, BLOOMFILTER => 'ROW', DATA_BLOCK_ENCODING => 'NONE', COMPRESSION => 'NONE'}, SPLITS => ['2026-04', '2026-07', '2026-10']
 end
-unless list.include?('customer_summary_${GEN}')
+unless list('customer_summary_${GEN}').include?('customer_summary_${GEN}')
   create 'customer_summary_${GEN}', {NAME => 'm', VERSIONS => 1, BLOOMFILTER => 'ROW', DATA_BLOCK_ENCODING => 'NONE', COMPRESSION => 'NONE'}, SPLITS => ['1', '2', '3']
 end
-unless list.include?('monthly_category_${GEN}')
+unless list('monthly_category_${GEN}').include?('monthly_category_${GEN}')
   create 'monthly_category_${GEN}', {NAME => 'm', VERSIONS => 1, BLOOMFILTER => 'ROW', DATA_BLOCK_ENCODING => 'NONE', COMPRESSION => 'NONE'}, SPLITS => ['2026-07']
 end
 EOF
