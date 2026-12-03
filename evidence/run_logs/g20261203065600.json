@@ -15,8 +15,57 @@
       "updated_at": "2026-12-03T06:57:15.416968Z",
       "output_tail": "{\n  \"run_id\": \"g20261203065600\",\n  \"duration_seconds\": 56.51,\n  \"tables\": {\n    \"customers\": {\n      \"pg_rows\": 300,\n      \"hdfs_staged_rows\": 300\n    },\n    \"products\": {\n      \"pg_rows\": 60,\n      \"hdfs_staged_rows\": 60\n    },\n    \"orders\": {\n      \"pg_rows\": 1200,\n      \"hdfs_staged_rows\": 1200\n    },\n    \"order_items\": {\n      \"pg_rows\": 3039,\n      \"hdfs_staged_rows\": 3039\n    },\n    \"payments\": {\n      \"pg_rows\": 1095,\n      \"hdfs_staged_rows\": 1095\n    }\n  }\n}\n\n[reconcile] Querying PostgreSQL...\n[reconcile] Checking HDFS landing line counts...\nLAYER          CHECK                            EXPECTED       ACTUAL         STATUS\n------------------------------------------------------------------------------------\nhdfs_landing   customers                        300            300            PASS\nhdfs_landing   products                         60             60             PASS\nhdfs_landing   orders                           1200           1200           PASS\nhdfs_landing   order_items                      3039           3039           PASS\nhdfs_landing   payments                         1095           1095           PASS\n\nRECONCILIATION PASSED (5 checks).\n",
       "error": ""
+    },
+    "hive_src_and_bronze": {
+      "status": "SUCCESS",
+      "duration_seconds": 222.82,
+      "updated_at": "2026-12-03T07:01:01.658393Z",
+      "output_tail": "11634 SUCCESS\nINFO  : Total MapReduce CPU Time Spent: 1 seconds 230 msec\nINFO  : Completed executing command(queryId=hive_20261203065858_e17a034a-ce39-4c8f-8b81-188d114c9f63); Time taken: 9.786 seconds\nINFO  : OK\nNo rows affected (9.899 seconds)\n0: jdbc:hive2://localhost:10000/default> \n0: jdbc:hive2://localhost:10000/default> \nClosing: 0: jdbc:hive2://localhost:10000/default\n\n[reconcile] Querying PostgreSQL...\n[reconcile] Checking Hive src & bronze counts...\nLAYER          CHECK                            EXPECTED       ACTUAL         STATUS\n------------------------------------------------------------------------------------\nhive_src       customers                        300            300            PASS\nhive_bronze    customers                        300            300            PASS\nhive_src       products                         60             60             PASS\nhive_bronze    products                         60             60             PASS\nhive_src       orders                           1200           1200           PASS\nhive_bronze    orders                           1200           1200           PASS\nhive_src       order_items                      3039           3039           PASS\nhive_bronze    order_items                      3039           3039           PASS\nhive_src       payments                         1095           1095           PASS\nhive_bronze    payments                         1095           1095           PASS\n\nRECONCILIATION PASSED (10 checks).\n",
+      "error": ""
+    },
+    "hive_silver": {
+      "status": "SUCCESS",
+      "duration_seconds": 164.69,
+      "updated_at": "2026-12-03T07:03:49.858538Z",
+      "output_tail": "/hive/warehouse/shopstream_silver.db/payments/.hive-staging_hive_2026-12-03_07-02-14_684_3888011063476575164-5/-ext-10000\nINFO  : Starting task [Stage-2:STATS] in serial mode\nINFO  : Table shopstream_silver.payments stats: [numFiles=1, numRows=1095, totalSize=10057, rawDataSize=480705]\nINFO  : MapReduce Jobs Launched: \nINFO  : Stage-Stage-1: Map: 1  Reduce: 1   Cumulative CPU: 3.55 sec   HDFS Read: 34199 HDFS Write: 10145 SUCCESS\nINFO  : Total MapReduce CPU Time Spent: 3 seconds 550 msec\nINFO  : Completed executing command(queryId=hive_20261203070202_dad0a7a0-5b21-49d8-a093-b013c760e642); Time taken: 17.227 seconds\nINFO  : OK\nNo rows affected (17.335 seconds)\n0: jdbc:hive2://localhost:10000/default> \n0: jdbc:hive2://localhost:10000/default> \nClosing: 0: jdbc:hive2://localhost:10000/default\n\n[reconcile] Querying PostgreSQL...\n[reconcile] Checking Hive silver counts...\nLAYER          CHECK                            EXPECTED       ACTUAL         STATUS\n------------------------------------------------------------------------------------\nhive_silver    customers                        300            300            PASS\nhive_silver    products                         60             60             PASS\nhive_silver    orders                           1200           1200           PASS\nhive_silver    order_items                      3039           3039           PASS\nhive_silver    payments                         1095           1095           PASS\n\nRECONCILIATION PASSED (5 checks).\n",
+      "error": ""
+    },
+    "hive_gold_dims_and_fact": {
+      "status": "SUCCESS",
+      "duration_seconds": 222.38,
+      "updated_at": "2026-12-03T07:07:35.768968Z",
+      "output_tail": "INFO  : Total MapReduce CPU Time Spent: 5 seconds 580 msec\nINFO  : Completed executing command(queryId=hive_20261203070404_3973b9b6-fcec-498d-86b3-593ef8d3d047); Time taken: 30.869 seconds\nINFO  : OK\nNo rows affected (31.119 seconds)\n0: jdbc:hive2://localhost:10000/default> \n0: jdbc:hive2://localhost:10000/default> \nClosing: 0: jdbc:hive2://localhost:10000/default\n\n[reconcile] Querying PostgreSQL...\n[reconcile] Checking Hive gold fact_sales & quality gates...\nLAYER          CHECK                            EXPECTED       ACTUAL         STATUS\n------------------------------------------------------------------------------------\nhive_gold      fact_sales_rows                  2588           2588           PASS\nhive_gold      completed_paid_orders            1021           1021           PASS\nhive_gold      fact_net_revenue                 1649642.13     1649642.13     PASS\nhive_gold      dup_items                        0              0              PASS\nhive_gold      orphan_cust                      0              0              PASS\nhive_gold      orphan_prod                      0              0              PASS\nhive_gold      orphan_date                      0              0              PASS\nhive_gold      invalid_status                   0              0              PASS\nhive_gold      unpaid_rows                      0              0              PASS\nhive_gold      wrong_amount                     0              0              PASS\n\nRECONCILIATION PASSED (10 checks).\n",
+      "error": ""
+    },
+    "hive_marts_and_checks": {
+      "status": "SUCCESS",
+      "duration_seconds": 913.31,
+      "updated_at": "2026-12-03T07:22:53.021783Z",
+      "output_tail": "1:44,963 Stage-2 map = 0%,  reduce = 0%\nINFO  : 2026-12-03 07:21:50,099 Stage-2 map = 100%,  reduce = 0%, Cumulative CPU 2.27 sec\nINFO  : 2026-12-03 07:21:56,250 Stage-2 map = 100%,  reduce = 100%, Cumulative CPU 3.51 sec\nINFO  : MapReduce Total cumulative CPU time: 3 seconds 510 msec\nINFO  : Ended Job = job_1796273771831_0397\nINFO  : MapReduce Jobs Launched: \nINFO  : Stage-Stage-2: Map: 1  Reduce: 1   Cumulative CPU: 3.51 sec   HDFS Read: 44967 HDFS Write: 2 SUCCESS\nINFO  : Total MapReduce CPU Time Spent: 3 seconds 510 msec\nINFO  : Completed executing command(queryId=hive_20261203072121_deaa4949-afeb-403c-be9f-05bfc460bf99); Time taken: 20.154 seconds\nINFO  : OK\n+--------------------+--+\n| wrong_amount_rows  |\n+--------------------+--+\n| 0                  |\n+--------------------+--+\n1 row selected (20.223 seconds)\n0: jdbc:hive2://localhost:10000/default> \n0: jdbc:hive2://localhost:10000/default> \nClosing: 0: jdbc:hive2://localhost:10000/default\n\n[reconcile] Querying PostgreSQL...\n[reconcile] Checking Hive mart net revenues...\nLAYER          CHECK                            EXPECTED       ACTUAL         STATUS\n------------------------------------------------------------------------------------\nhive_mart      monthly_category_sales_net_revenue 1649642.13     1649642.13     PASS\nhive_mart      customer_summary_net_revenue     1649642.13     1649642.13     PASS\nhive_mart      daily_sales_net_revenue          1649642.13     1649642.13     PASS\n\nRECONCILIATION PASSED (3 checks).\n",
+      "error": ""
+    },
+    "export_and_hfile_bulk_load": {
+      "status": "SUCCESS",
+      "duration_seconds": 130.07,
+      "updated_at": "2026-12-03T07:25:06.907454Z",
+      "output_tail": "les: Skipping non-directory hdfs://quickstart.cloudera:8020/shopstream/hfiles/g20261203065600/monthly_category_sales/_SUCCESS\n2026-12-03 07:25:06,114 INFO  [main] Configuration.deprecation: hadoop.native.lib is deprecated. Instead, use io.native.lib.available\n2026-12-03 07:25:06,335 INFO  [LoadIncrementalHFiles-1] hfile.CacheConfig: CacheConfig:disabled\n2026-12-03 07:25:06,335 INFO  [LoadIncrementalHFiles-0] hfile.CacheConfig: CacheConfig:disabled\n2026-12-03 07:25:06,384 INFO  [LoadIncrementalHFiles-0] mapreduce.LoadIncrementalHFiles: Trying to load hfile=hdfs://quickstart.cloudera:8020/shopstream/hfiles/g20261203065600/monthly_category_sales/m/cad1d6d8b9dc4418b6bd60176ccfb804 first=2026-01#Books last=2026-06#Sports\n2026-12-03 07:25:06,384 INFO  [LoadIncrementalHFiles-1] mapreduce.LoadIncrementalHFiles: Trying to load hfile=hdfs://quickstart.cloudera:8020/shopstream/hfiles/g20261203065600/monthly_category_sales/m/e2f97279b0ed450fa5cf4050ec39f25c first=2026-07#Books last=2026-10#Sports\n2026-12-03 07:25:06,426 INFO  [main] client.ConnectionManager$HConnectionImplementation: Closing master protocol: MasterService\n2026-12-03 07:25:06,426 INFO  [main] client.ConnectionManager$HConnectionImplementation: Closing zookeeper sessionid=0xffa23a41b0bd002d\n2026-12-03 07:25:06,429 INFO  [main] zookeeper.ZooKeeper: Session: 0xffa23a41b0bd002d closed\n2026-12-03 07:25:06,429 INFO  [main-EventThread] zookeeper.ClientCnxn: EventThread shut down\nBulk load complete for generation g20261203065600\n",
+      "error": ""
+    },
+    "hbase_reconcile": {
+      "status": "SUCCESS",
+      "duration_seconds": 51.79,
+      "updated_at": "2026-12-03T07:26:02.606016Z",
+      "output_tail": "[reconcile] Querying PostgreSQL...\n[reconcile] Checking HBase generation g20261203065600 counts...\nLAYER          CHECK                            EXPECTED       ACTUAL         STATUS\n------------------------------------------------------------------------------------\nhbase          daily_sales_g20261203065600_rows 289            289            PASS\nhbase          customer_summary_g20261203065600_rows 287            287            PASS\nhbase          monthly_category_sales_g20261203065600_rows 50             50             PASS\n\nRECONCILIATION PASSED (3 checks).\n",
+      "error": ""
+    },
+    "publish_and_api_checks": {
+      "status": "SUCCESS",
+      "duration_seconds": 0.11,
+      "updated_at": "2026-12-03T07:26:06.304030Z",
+      "output_tail": "{\n  \"published_generation\": \"g20261203065600\",\n  \"health\": {\n    \"status\": \"ok\",\n    \"data_generation\": \"g20261203065600\"\n  },\n  \"daily_sample\": {\n    \"date\": \"2026-01-01\",\n    \"orders_count\": 6,\n    \"units_sold\": 42,\n    \"net_revenue\": \"10094.44\"\n  },\n  \"customer_sample\": {\n    \"customer_id\": \"C00001\",\n    \"customer_name\": \"Customer 001\",\n    \"orders_count\": 3,\n    \"units_purchased\": 14,\n    \"lifetime_value\": \"3869.34\"\n  },\n  \"categories_count\": 5\n}",
+      "error": ""
     }
   },
-  "last_stage": "extract_postgres_to_hdfs",
+  "last_stage": "publish_and_api_checks",
   "last_status": "SUCCESS"
 }

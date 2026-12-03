@@ -1,0 +1,32 @@
+﻿=== HEALTH ===
+HTTP/1.1 200 OK
+date: Thu, 03 Dec 2026 07:26:30 GMT
+server: uvicorn
+content-length: 51
+content-type: application/json
+
+{"status":"ok","data_generation":"g20261203065600"}
+=== DAILY SALES (2026-01-01) ===
+HTTP/1.1 200 OK
+date: Thu, 03 Dec 2026 07:26:30 GMT
+server: uvicorn
+content-length: 79
+content-type: application/json
+
+{"date":"2026-01-01","orders_count":6,"units_sold":42,"net_revenue":"10094.44"}
+=== CUSTOMER SUMMARY (C00001) ===
+HTTP/1.1 200 OK
+date: Thu, 03 Dec 2026 07:26:30 GMT
+server: uvicorn
+content-length: 120
+content-type: application/json
+
+{"customer_id":"C00001","customer_name":"Customer 001","orders_count":3,"units_purchased":14,"lifetime_value":"3869.34"}
+=== CATEGORIES (2026-01) ===
+HTTP/1.1 200 OK
+date: Thu, 03 Dec 2026 07:26:30 GMT
+server: uvicorn
+content-length: 445
+content-type: application/json
+
+{"month":"2026-01","categories":[{"category":"Books","orders_count":31,"units_sold":97,"net_revenue":"26171.05"},{"category":"Electronics","orders_count":44,"units_sold":129,"net_revenue":"27886.75"},{"category":"Fashion","orders_count":47,"units_sold":160,"net_revenue":"43541.61"},{"category":"Home","orders_count":30,"units_sold":93,"net_revenue":"25301.76"},{"category":"Sports","orders_count":44,"units_sold":172,"net_revenue":"41106.15"}]}
