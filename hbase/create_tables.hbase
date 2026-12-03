@@ -1,0 +1,20 @@
+# ShopStream HBase Table DDL (HBase 1.2.0-cdh5.7.0)
+# Group / namespace suffix: _g001
+# Run with: hbase shell -n hbase/create_tables.hbase
+
+# 1. Daily sales mart (quarterly pre-splits on yyyy-MM-dd row keys)
+create 'daily_sales_g001',
+  {NAME => 'm', VERSIONS => 1, BLOOMFILTER => 'ROW', DATA_BLOCK_ENCODING => 'NONE', COMPRESSION => 'NONE'},
+  SPLITS => ['2026-04', '2026-07', '2026-10']
+
+# 2. Customer summary mart (4 hash-bucket pre-splits for salted keys: <0..3>|<customer_id>)
+create 'customer_summary_g001',
+  {NAME => 'm', VERSIONS => 1, BLOOMFILTER => 'ROW', DATA_BLOCK_ENCODING => 'NONE', COMPRESSION => 'NONE'},
+  SPLITS => ['1', '2', '3']
+
+# 3. Monthly category sales mart (H1/H2 pre-split on YYYY-MM#category row keys)
+create 'monthly_category_g001',
+  {NAME => 'm', VERSIONS => 1, BLOOMFILTER => 'ROW', DATA_BLOCK_ENCODING => 'NONE', COMPRESSION => 'NONE'},
+  SPLITS => ['2026-07']
+
+list
