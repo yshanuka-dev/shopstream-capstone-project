@@ -1,0 +1,26 @@
+{
+  "run_id": "g20261203065600",
+  "duration_seconds": 56.51,
+  "tables": {
+    "customers": {
+      "pg_rows": 300,
+      "hdfs_staged_rows": 300
+    },
+    "products": {
+      "pg_rows": 60,
+      "hdfs_staged_rows": 60
+    },
+    "orders": {
+      "pg_rows": 1200,
+      "hdfs_staged_rows": 1200
+    },
+    "order_items": {
+      "pg_rows": 3039,
+      "hdfs_staged_rows": 3039
+    },
+    "payments": {
+      "pg_rows": 1095,
+      "hdfs_staged_rows": 1095
+    }
+  }
+}
