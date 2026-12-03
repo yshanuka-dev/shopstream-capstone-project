@@ -1,0 +1,17 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\yshan\AppData\Local\Programs\Python\Python311\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\yshan\OneDrive\Desktop\Capstones\shopstream-capstone\shopstream-capstone-project\api
+plugins: anyio-4.16.0, langsmith-0.14.17, time-machine-2.14.2
+collecting ... collected 8 items
+
+tests/test_api.py::test_health_returns_published_generation PASSED       [ 12%]
+tests/test_api.py::test_daily_sales_200_and_decimal_string PASSED        [ 25%]
+tests/test_api.py::test_daily_sales_400_malformed_date PASSED            [ 37%]
+tests/test_api.py::test_daily_sales_404_missing_date PASSED              [ 50%]
+tests/test_api.py::test_customer_summary_200_and_decimal_string PASSED   [ 62%]
+tests/test_api.py::test_customer_summary_400_and_404 PASSED              [ 75%]
+tests/test_api.py::test_monthly_categories_200_and_400 PASSED            [ 87%]
+tests/test_api.py::test_returns_503_when_no_generation_published PASSED  [100%]
+
+============================== 8 passed in 1.27s ==============================
