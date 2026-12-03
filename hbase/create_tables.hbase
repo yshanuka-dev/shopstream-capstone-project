@@ -17,4 +17,8 @@ create 'monthly_category_g001',
   {NAME => 'm', VERSIONS => 1, BLOOMFILTER => 'ROW', DATA_BLOCK_ENCODING => 'NONE', COMPRESSION => 'NONE'},
   SPLITS => ['2026-07']
 
+# 4. Active generation pointer metadata table (row key 'active' points to live generation tables)
+create 'shopstream_meta',
+  {NAME => 'm', VERSIONS => 5, BLOOMFILTER => 'ROW', DATA_BLOCK_ENCODING => 'NONE', COMPRESSION => 'NONE'}
+
 list

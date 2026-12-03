@@ -90,3 +90,33 @@ echo "scan 'hbase:meta', {COLUMNS => 'info:regioninfo', ROWPREFIXFILTER => 'mont
 ```
 
 Or open the HBase Master Web UI at **`http://localhost:60010/master-status`**.
+
+---
+
+## 5. Generation Switching & Active Pointer (Defence Q7)
+
+### Why Not Overwrite Tables In-Place?
+Bulk loading directly into live serving tables creates two risks:
+1. **Mixed generations during multi-table loads:** If `daily_sales` finishes loading Batch 02 while `customer_summary` fails mid-run, API consumers see inconsistent totals across endpoints.
+2. **Stale/partial reads on failure:** Without version isolation, a failed or partial reload corrupts or leaves incomplete data in the live tables, with no instant rollback path.
+
+### Versioned Tables + `shopstream_meta` Pointer Design
+Each pipeline run uses a unique generation suffix derived from the run ID (e.g., `g001`, `g002`, or `g20261203a`), creating isolated tables:
+- `daily_sales_<gen>`
+- `customer_summary_<gen>`
+- `monthly_category_<gen>`
+
+A small single-row metadata table **`shopstream_meta`** (column family `m`, `VERSIONS => 5` to retain pointer history) stores the active serving pointer under row key **`active`**:
+- `m:generation` — active generation label (e.g., `g001`), also returned by `GET /api/v1/health`
+- `m:daily_sales_table` — e.g., `daily_sales_g001`
+- `m:customer_summary_table` — e.g., `customer_summary_g001`
+- `m:monthly_category_table` — e.g., `monthly_category_g001`
+- `m:published_at` — UTC/local publication timestamp
+
+### Publish-After-Validate Flow
+1. **Load into new generation:** Create `*_g002` with pre-splits, generate HFiles, and run `LoadIncrementalHFiles` into `*_g002`. Live API traffic still reads `*_g001` via `shopstream_meta`.
+2. **Reconcile new generation:** Verify HBase row counts (`280/280/50` for Batch 01; `289/287/50` for Batch 02) and sample values against Hive marts.
+3. **Gate on failure:** If any stage or reconciliation check fails, abort **before** updating `shopstream_meta`. The API continues serving the intact `g001` generation, and `/api/v1/health` continues reporting `g001`.
+4. **Atomic pointer flip:** Only after all three tables pass reconciliation, update row `'active'` in `shopstream_meta` to `g002`. The REST API reads `shopstream_meta` (`'active'`) on every request (returning `503` if no `'active'` row exists), so all endpoints switch cleanly to `g002` with zero downtime.
+5. **Retain previous generation:** Keep `*_g001` intact until `g002` is verified in serving (and retain `N-1` for instant rollback by flipping `'active'` back to `g001` if needed).
+

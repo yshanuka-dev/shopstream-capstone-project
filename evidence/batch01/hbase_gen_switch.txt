@@ -1,0 +1,40 @@
+0 row(s) in 0.1850 seconds
+
+nil
+0 row(s) in 0.0050 seconds
+
+nil
+0 row(s) in 0.0060 seconds
+
+nil
+0 row(s) in 0.0040 seconds
+
+nil
+0 row(s) in 0.0070 seconds
+
+nil
+COLUMN  CELL
+ m:customer_summary_table timestamp=1796267913313, value=customer_summary_g20261203a
+ m:daily_sales_table timestamp=1796267913293, value=daily_sales_g20261203a
+ m:generation timestamp=1796267913260, value=g20261203a
+ m:monthly_category_table timestamp=1796267913344, value=monthly_category_g20261203a
+ m:published_at timestamp=1796267913362, value=2026-12-03T08:55:00+05:30
+5 row(s) in 0.0190 seconds
+
+nil
+COLUMN  CELL
+ m:generation timestamp=1796267913260, value=g20261203a
+ m:generation timestamp=1796267711237, value=g001
+2 row(s) in 0.0080 seconds
+
+nil
+280 row(s) in 0.1670 seconds
+
+280
+COLUMN  CELL
+ m:net_revenue timestamp=1796266997213, value=3189.40
+ m:orders_count timestamp=1796266997213, value=2
+ m:units_sold timestamp=1796266997213, value=17
+3 row(s) in 0.0070 seconds
+
+nil
