@@ -1,0 +1,43 @@
+280 row(s) in 0.2990 seconds
+
+280
+280 row(s) in 0.1190 seconds
+
+280
+50 row(s) in 0.0380 seconds
+
+50
+COLUMN  CELL
+ m:net_revenue timestamp=1796266997213, value=3189.40
+ m:orders_count timestamp=1796266997213, value=2
+ m:units_sold timestamp=1796266997213, value=17
+3 row(s) in 0.0270 seconds
+
+nil
+COLUMN  CELL
+ m:customer_name timestamp=1796267026224, value=Customer 001
+ m:lifetime_value timestamp=1796267026224, value=3869.34
+ m:orders_count timestamp=1796267026224, value=3
+ m:units_purchased timestamp=1796267026224, value=14
+4 row(s) in 0.0100 seconds
+
+nil
+ROW  COLUMN+CELL
+ 2026-01#Books column=m:net_revenue, timestamp=1796267053169, value=18698.84
+ 2026-01#Books column=m:orders_count, timestamp=1796267053169, value=23
+ 2026-01#Books column=m:units_sold, timestamp=1796267053169, value=66
+ 2026-01#Electronics column=m:net_revenue, timestamp=1796267053169, value=22646.15
+ 2026-01#Electronics column=m:orders_count, timestamp=1796267053169, value=32
+ 2026-01#Electronics column=m:units_sold, timestamp=1796267053169, value=97
+ 2026-01#Fashion column=m:net_revenue, timestamp=1796267053169, value=31245.66
+ 2026-01#Fashion column=m:orders_count, timestamp=1796267053169, value=34
+ 2026-01#Fashion column=m:units_sold, timestamp=1796267053169, value=106
+ 2026-01#Home column=m:net_revenue, timestamp=1796267053169, value=21048.10
+ 2026-01#Home column=m:orders_count, timestamp=1796267053169, value=23
+ 2026-01#Home column=m:units_sold, timestamp=1796267053169, value=77
+ 2026-01#Sports column=m:net_revenue, timestamp=1796267053169, value=35189.57
+ 2026-01#Sports column=m:orders_count, timestamp=1796267053169, value=37
+ 2026-01#Sports column=m:units_sold, timestamp=1796267053169, value=138
+5 row(s) in 0.0800 seconds
+
+nil
