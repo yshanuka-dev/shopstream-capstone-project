@@ -1,0 +1,29 @@
+{
+  "run_id": "manual__2026-12-03T06:20:13.737410+00:00",
+  "generation": "g20261203062013",
+  "stages": {
+    "validate_postgres": {
+      "status": "SUCCESS",
+      "duration_seconds": 0.49,
+      "updated_at": "2026-12-03T06:20:17.306168Z",
+      "output_tail": "[reconcile] Querying PostgreSQL...\nLAYER          CHECK                            EXPECTED       ACTUAL         STATUS\n------------------------------------------------------------------------------------\npostgres       customer_pk_duplicates           0              0              PASS\npostgres       product_pk_duplicates            0              0              PASS\npostgres       order_pk_duplicates              0              0              PASS\npostgres       order_item_pk_duplicates         0              0              PASS\npostgres       payment_pk_duplicates            0              0              PASS\npostgres       orders_without_customer          0              0              PASS\npostgres       items_without_order              0              0              PASS\npostgres       items_without_product            0              0              PASS\npostgres       payments_without_order           0              0              PASS\npostgres       customers_rows                   300            300            PASS\npostgres       products_rows                    60             60             PASS\npostgres       orders_rows                      1200           1200           PASS\npostgres       order_items_rows                 3039           3039           PASS\npostgres       payments_rows                    1095           1095           PASS\n\nRECONCILIATION PASSED (14 checks).\n",
+      "error": ""
+    },
+    "extract_postgres_to_hdfs": {
+      "status": "SUCCESS",
+      "duration_seconds": 66.8,
+      "updated_at": "2026-12-03T06:21:27.139232Z",
+      "output_tail": "{\n  \"run_id\": \"g20261203062013\",\n  \"duration_seconds\": 57.21,\n  \"tables\": {\n    \"customers\": {\n      \"pg_rows\": 300,\n      \"hdfs_staged_rows\": 300\n    },\n    \"products\": {\n      \"pg_rows\": 60,\n      \"hdfs_staged_rows\": 60\n    },\n    \"orders\": {\n      \"pg_rows\": 1200,\n      \"hdfs_staged_rows\": 1200\n    },\n    \"order_items\": {\n      \"pg_rows\": 3039,\n      \"hdfs_staged_rows\": 3039\n    },\n    \"payments\": {\n      \"pg_rows\": 1095,\n      \"hdfs_staged_rows\": 1095\n    }\n  }\n}\n\n[reconcile] Querying PostgreSQL...\n[reconcile] Checking HDFS landing line counts...\nLAYER          CHECK                            EXPECTED       ACTUAL         STATUS\n------------------------------------------------------------------------------------\nhdfs_landing   customers                        300            300            PASS\nhdfs_landing   products                         60             60             PASS\nhdfs_landing   orders                           1200           1200           PASS\nhdfs_landing   order_items                      3039           3039           PASS\nhdfs_landing   payments                         1095           1095           PASS\n\nRECONCILIATION PASSED (5 checks).\n",
+      "error": ""
+    },
+    "hive_src_and_bronze": {
+      "status": "SUCCESS",
+      "duration_seconds": 225.95,
+      "updated_at": "2026-12-03T06:25:16.663351Z",
+      "output_tail": "634 SUCCESS\nINFO  : Total MapReduce CPU Time Spent: 1 seconds 200 msec\nINFO  : Completed executing command(queryId=hive_20261203062222_3812883f-0942-4d61-96f2-b2674a39f570); Time taken: 11.262 seconds\nINFO  : OK\nNo rows affected (11.379 seconds)\n0: jdbc:hive2://localhost:10000/default> \n0: jdbc:hive2://localhost:10000/default> \nClosing: 0: jdbc:hive2://localhost:10000/default\n\n[reconcile] Querying PostgreSQL...\n[reconcile] Checking Hive src & bronze counts...\nLAYER          CHECK                            EXPECTED       ACTUAL         STATUS\n------------------------------------------------------------------------------------\nhive_src       customers                        300            300            PASS\nhive_bronze    customers                        300            300            PASS\nhive_src       products                         60             60             PASS\nhive_bronze    products                         60             60             PASS\nhive_src       orders                           1200           1200           PASS\nhive_bronze    orders                           1200           1200           PASS\nhive_src       order_items                      3039           3039           PASS\nhive_bronze    order_items                      3039           3039           PASS\nhive_src       payments                         1095           1095           PASS\nhive_bronze    payments                         1095           1095           PASS\n\nRECONCILIATION PASSED (10 checks).\n",
+      "error": ""
+    }
+  },
+  "last_stage": "hive_src_and_bronze",
+  "last_status": "SUCCESS"
+}
